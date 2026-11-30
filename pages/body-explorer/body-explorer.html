@@ -544,11 +544,6 @@ function setExplorerMode(mode){
  }
  updateConnectionLines(latestPart);
 }
-document.querySelectorAll('.mode-button').forEach(item=>item.setAttribute('aria-pressed',String(item.dataset.mode===mode)));
- bodyPanelModes.classList.remove('mode-human','mode-motion','mode-connection');
- bodyPanelModes.classList.add('mode-'+mode);modeDescription.innerHTML=modeText[mode];
- updateConnectionLines(latestPart);
-}
 document.querySelectorAll('.mode-button').forEach(button=>button.addEventListener('click',()=>setExplorerMode(button.dataset.mode)));
 selectPart('shoulder');
 document.getElementById('reset-counselling')?.addEventListener('click',()=>{selectedAlignment='右UP';document.querySelector('.counselling').style.setProperty('--body-highlight','#d98770')});
