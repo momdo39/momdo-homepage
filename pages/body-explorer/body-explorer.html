@@ -115,6 +115,34 @@
 
 /* モード演出を停止し、操作の目的が伝わる表示に整理 */
 .mode-overlay{display:none!important}.body-panel.mode-motion .body-zone,.body-panel.mode-connection .body-zone{animation:none!important;transform:none!important}.body-panel.mode-motion .body-zone .zone-shape,.body-panel.mode-connection .body-zone .zone-shape{filter:none!important}.body-panel.mode-connection #map-connection-lines{opacity:0!important}.connection-part-label{display:block;font-weight:700;margin:10px 0 6px;color:#e3c58f}.connection-part-select{width:100%;max-width:340px;padding:10px 12px;background:#17242c;color:#edf2ee;border:1px solid #65747a;border-radius:6px;font:inherit}.connection-explain{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.connection-step:not(:last-child)::after{display:none}.connection-step{min-height:135px}.mode-demo-note{font-size:.82rem;color:#aeb9bd}.motion-stage{max-width:760px}.motion-control{margin-top:12px}.motion-control label{font-weight:700;color:#e3c58f}@media(max-width:700px){.connection-explain{grid-template-columns:1fr}.connection-step{min-height:0}}
+
+/* BODY EXPLORER: expand the anatomy workspace and make the 3D model the main focus */
+@media(min-width:701px){
+ .explorer .wrap{width:min(1760px,98%)}
+ .explorer.section{padding:48px 0 64px}
+ .explorer-grid.counselling-grid{grid-template-columns:minmax(0,1fr)!important;gap:0;margin-top:20px}
+ .counselling-grid>.counselling-input{display:none!important}
+ .counselling-grid>.body-panel{display:grid;grid-template-columns:minmax(0,2.2fr) minmax(300px,.8fr);grid-template-rows:auto auto auto;gap:12px;align-items:start;padding:20px;width:100%;min-width:0}
+ .body-panel>.anatomy-viewer{grid-column:1;grid-row:1 / span 4;min-width:0}
+ .anatomy-viewer iframe{height:clamp(780px,90vh,1050px)!important}
+ .counselling .body-panel>svg{display:block!important;grid-column:2;grid-row:1;width:100%;max-height:none;height:auto;margin:0 auto}
+ .body-panel>.body-picker{grid-column:2;grid-row:2;margin:0}
+ .body-panel>.map-instruction{grid-column:2;grid-row:3}
+ .body-panel>.selected-part-info{grid-column:2;grid-row:4}
+ .counselling-grid>.explainer{display:none!important}
+}
+@media(max-width:700px){
+ .explorer .wrap{width:96%}
+ .explorer.section{padding:38px 0 48px}
+ .explorer-grid.counselling-grid{grid-template-columns:1fr!important;gap:0;margin-top:14px}
+ .counselling-grid>.counselling-input{display:none!important}
+ .counselling-grid>.body-panel{display:flex;flex-direction:column;gap:12px;padding:12px;width:100%}
+ .anatomy-viewer{width:100%}
+ .anatomy-viewer iframe{height:min(88vh,900px)!important;min-height:700px}
+ .counselling .body-panel>svg{display:block!important;width:min(100%,480px);max-height:none;height:auto}
+ .body-panel>.body-picker{width:100%;margin:8px 0}
+ .counselling-grid>.explainer{display:none!important}
+}
 </style><style id="momdo-global-navigation-style">
 .momdo-global-nav{position:relative;z-index:15;display:flex;justify-content:center;align-items:center;gap:clamp(10px,2vw,24px);flex-wrap:wrap;padding:10px 18px;background:#f8f5ef;border-top:1px solid #e8dfd2;border-bottom:1px solid #e8dfd2;font-family:Arial,"Noto Sans JP",sans-serif;font-size:12px;line-height:1.6}
 .momdo-global-nav a,.momdo-global-footer a{color:#49372a;text-decoration:none}
