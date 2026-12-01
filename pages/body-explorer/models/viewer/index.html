@@ -188,7 +188,7 @@ renderer.domElement.addEventListener('wheel', (e) => {
   e.preventDefault();
   e.stopImmediatePropagation();
   const rect = renderer.domElement.getBoundingClientRect();
-  zoomNdc.set(((e.clientX - rect.left) / rect.width) * 2 - 1, -((e.clientY - rect.top) / rect.height) * 2 + 1;
+  zoomNdc.set(((e.clientX - rect.left) / rect.width) * 2 - 1, -(((e.clientY - rect.top) / rect.height) * 2 - 1));
   zoomRay.setFromCamera(zoomNdc, camera);
   const visibleMeshes = meshes.filter((m) => m.visible);
   const hit = visibleMeshes.length ? zoomRay.intersectObjects(visibleMeshes, false)[0] : null;
