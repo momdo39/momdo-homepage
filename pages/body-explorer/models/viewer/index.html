@@ -175,11 +175,33 @@ const home = { pos: new THREE.Vector3(1.4, 1.2, 4.1), target: new THREE.Vector3(
 camera.position.copy(home.pos);
 const controls = new OrbitControls(camera, renderer.domElement);
 controls.target.copy(home.target); controls.enableDamping = true; controls.dampingFactor = 0.08;
-// Desktop ergonomics: zoom at pointer; right-drag pan in screen space; keep panning responsive.
-controls.zoomToCursor = true;
+// Desktop ergonomics: screen-space pan + cursor-anchored wheel zoom (custom, reliable).
+// OrbitControls' default wheel zoom is disabled; our handler moves camera and target
+// toward the object/plane under the pointer, keeping that point in place on screen.
+controls.zoomToCursor = false;
+controls.enableZoom = false;
 controls.enablePan = true; controls.screenSpacePanning = true;
-controls.panSpeed = 1.65; controls.zoomSpeed = 1.25; controls.rotateSpeed = 0.85;
+controls.panSpeed = 1.65; controls.rotateSpeed = 0.85;
 controls.minDistance = 0.25; controls.maxDistance = 8; controls.maxPolarAngle = Math.PI * 0.92;
+const zoomRay = new THREE.Raycaster(), zoomNdc = new THREE.Vector2();
+renderer.domElement.addEventListener('wheel', (e) => {
+  e.preventDefault();
+  e.stopImmediatePropagation();
+  const rect = renderer.domElement.getBoundingClientRect();
+  zoomNdc.set(((e.clientX - rect.left) / rect.width) * 2 - 1, -((e.clientY - rect.top) / rect.height) * 2 + 1;
+  zoomRay.setFromCamera(zoomNdc, camera);
+  const visibleMeshes = meshes.filter((m) => m.visible);
+  const hit = visibleMeshes.length ? zoomRay.intersectObjects(visibleMeshes, false)[0] : null;
+  const anchor = hit ? hit.point.clone() : controls.target.clone().add(zoomRay.ray.direction.clone().multiplyScalar(camera.position.distanceTo(controls.target)));
+  const zoomFactor = Math.exp(e.deltaY * 0.0012);
+  const oldDistance = camera.position.distanceTo(controls.target);
+  const newDistance = THREE.MathUtils.clamp(oldDistance * zoomFactor, controls.minDistance, controls.maxDistance);
+  const factor = newDistance / Math.max(0.001, oldDistance);
+  camera.position.copy(anchor).add(camera.position.clone().sub(anchor).multiplyScalar(factor));
+  controls.target.copy(anchor).add(controls.target.clone().sub(anchor).multiplyScalar(factor));
+  controls.update();
+  render();
+}, { passive: false });
 let figureCenter = null, figureRadius = 0;
 
 let needs = true, fly = null;
