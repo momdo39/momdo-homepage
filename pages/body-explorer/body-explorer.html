@@ -166,6 +166,13 @@
  #body-map .counselling-grid>.body-panel>svg{display:block!important;width:min(100%,520px)!important}
  #body-map .body-panel>.body-picker{grid-template-columns:repeat(4,minmax(0,1fr))!important}
 }
+
+/* REAL HUMAN only: remove obsolete mode UI and make 3D viewer the sole focus */
+.mode-switch,.mode-description,.mode-demo,.mode-overlay{display:none!important}
+.real-human-viewer{width:100%;max-width:none;margin:22px 0 0}
+.real-human-viewer iframe{width:100%;height:min(86vh,1050px);min-height:720px;border:0;border-radius:10px;background:#efece6;display:block}
+.real-human-viewer p{max-width:1100px;margin:10px auto}
+@media(max-width:700px){.real-human-viewer iframe{height:86vh;min-height:680px}}
 </style><style id="momdo-global-navigation-style">
 .momdo-global-nav{position:relative;z-index:15;display:flex;justify-content:center;align-items:center;gap:clamp(10px,2vw,24px);flex-wrap:wrap;padding:10px 18px;background:#f8f5ef;border-top:1px solid #e8dfd2;border-bottom:1px solid #e8dfd2;font-family:Arial,"Noto Sans JP",sans-serif;font-size:12px;line-height:1.6}
 .momdo-global-nav a,.momdo-global-footer a{color:#49372a;text-decoration:none}
@@ -268,33 +275,17 @@
     <a class="btn btn-outline" href="#body-regions">身体の部位から選ぶ</a>
   </div></div></section>
  <section class="section explorer counselling" id="body-map">
-   <div class="wrap"><div class="wrap"><div class="eyebrow">BODY EXPLORER <span>/ COUNSELLING MODE</span></div>
-     <h2>身体の状態を、一緒に見つめる。</h2>
-     <p class="lead">気になる症状や身体の動きを確認しながら、施術者と一緒に状態を整理するための説明画面です。</p>
-     <div class="mode-switch" role="group" aria-label="BODY EXPLORER表示モード">
-<button type="button" class="mode-button" data-mode="human" aria-pressed="true"><span class="mode-number">01 / VIEW</span><strong>REAL HUMAN</strong><small>人体3D・構造を見る</small></button>
-<button type="button" class="mode-button" data-mode="motion" aria-pressed="false"><span class="mode-number">02 / MOTION</span><strong>MOTION</strong><small>腕を上げる動きを見る</small></button>
-<button type="button" class="mode-button" data-mode="connection" aria-pressed="false"><span class="mode-number">03 / LINK</span><strong>CONNECTION</strong><small>関係する部位をたどる</small></button>
-</div><div class="mode-description" id="mode-description" aria-live="polite"><b>REAL HUMAN：</b> 3D人体モデルを操作して、骨格や筋肉の構造を立体的に確認します。</div>
-<div id="mode-demo" class="mode-demo" aria-live="polite"></div>
-<div class="explorer-grid counselling-grid"><div class="body-panel">
-       <div class="anatomy-viewer">
-         <div class="mode-overlay" aria-hidden="true"><span class="mode-overlay-label">BODY CONNECTION / VISUAL GUIDE</span><svg viewBox="0 0 600 800" preserveAspectRatio="none"><path d="M300 120 C220 200 180 270 230 360 S370 470 300 620"/><path d="M300 120 C380 200 420 270 370 360 S230 470 300 620"/><path d="M230 360 C120 390 105 470 170 545"/><path d="M370 360 C480 390 495 470 430 545"/><circle cx="300" cy="120" r="8"/><circle cx="230" cy="360" r="7"/><circle cx="370" cy="360" r="7"/><circle cx="300" cy="620" r="8"/></svg></div>
-         <iframe id="anatomy-model" src="models/viewer/index.html" title="操作できる3D人体モデル。骨格と筋肉を表示します。モデル内で構造を選択できます。" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="fullscreen">
-           
-         </iframe><p class="viewer-attribution">3Dモデル：<a href="https://github.com/Charleeh/ecorche" target="_blank" rel="noopener">Écorché</a>（CC BY-SA 4.0）。BodyParts3D / Z-Anatomy由来。<a href="models/viewer/ATTRIBUTION.md">改変内容</a>。モデルを回転・拡大し、骨格や筋肉の構造を確認できます。</p><p class="model-link-status" id="model-link-status" aria-live="polite">部位ボタンを選ぶと、モデル内の関連する骨・筋肉を強調表示します。</p><p class="viewer-limit">モデルに神経・内臓は含まれません。部位名との対応はモデル収録構造に基づく参考表示です。3D表示は学習用で、診断や施術効果を示すものではありません。</p></div>
-       </div><div class="explainer" aria-live="polite"><div class="compare-head"><div><div class="panel-kicker">状態の比較</div><h3>身体の状態を見比べる</h3></div><span class="compare-control">A / B</span></div><div class="compare-cards"><article class="compare-card normal"><h4>A. 正常（整った状態）</h4><div class="mini-body"><span></span></div><ul><li>骨盤の水平が保たれている</li><li>神経への負担が少ない状態</li></ul></article><article class="compare-card current"><h4>B. 現在の状態</h4><div class="mini-body"><span></span></div><ul><li id="current-alignment">骨盤の右上がり</li><li>筋肉の緊張を一緒に確認</li></ul></article></div><div class="context-card"><div class="panel-kicker">現在の状態について</div><p id="counselling-summary">骨盤の右側がやや上がった状態を表示しています。これは説明用のイメージです。個別の状態は施術者と確認してください。</p></div><div class="detail-divider"></div><div class="tag">選択した部位</div><div class="map-legend"><span><i class="legend-dot"></i>選択中</span><span><i class="legend-dot connected"></i>関連する部位</span></div><h3 id="part-title">肩</h3><p id="part-desc">腕を上げる動きでは、肩関節だけでなく肩甲骨や胸郭なども協調して働きます。</p><strong>関連して見たい部位</strong><div class="related" id="related"><span class="chip">肩甲骨</span><span class="chip">胸郭</span><span class="chip">背中</span><span class="chip">首</span></div><strong>動きのポイント</strong><p id="part-motion">腕を上げるとき、肩甲骨は胸郭の上を動きます。肩だけに注目せず、複数の部位の動きを合わせて観察することが大切です。</p><p class="small-note">これは一般的な身体のしくみの解説です。痛みの原因をこの図だけで判断することはできません。</p><a class="detail-link" id="part-detail-link" href="../body-parts/shoulder/body-shoulder.html">肩・肩甲骨の構造と働きを詳しく見る ↗</a><a class="detail-link" id="lowerleg-detail-link" href="../body-parts/lowerleg/body-lowerleg.html" hidden>ふくらはぎ・すね（下腿部）の構造と働きを詳しく見る ↗</a><a class="detail-link" id="thigh-detail-link" href="../body-parts/thigh/body-thigh.html" hidden>太もも（大腿部）の構造と働きを詳しく見る ↗</a><a class="detail-link" id="sole-detail-link" href="../body-parts/sole/body-sole.html" hidden>足の裏（足底）の構造と働きを詳しく見る ↗</a>
-  <a class="detail-link" id="face-detail-link" href="../body-parts/face/body-face.html" hidden>顔の構造と働きを詳しく見る ↗</a>
-</div><div class="simulator"><div class="simulator-title"><div>
-  <div class="panel-kicker">施術シミュレーター</div>
-  <p>スライダーを動かして、説明用イメージの変化を確認できます。</p>
-</div>
-  <span id="simulator-state">施術中</span></div><div class="simulator-track">
-    <span>Before</span><input id="treatment-slider" type="range" min="0" max="100" value="50" aria-label="説明用イメージの変化">
-    <span>After</span></div><p class="simulator-caption" id="simulator-caption">骨盤の傾きや筋肉の緊張を、施術者と一緒に確認します。</p>
-</div></div></div>
-</div>
- </section>
+  <div class="wrap">
+    <div class="eyebrow">BODY EXPLORER / REAL HUMAN</div>
+    <h2>人体を、自由に観察する。</h2>
+    <p class="lead">3D人体モデルを回転・拡大して、筋肉や骨格の構造を立体的に確認できます。</p>
+    <div class="anatomy-viewer real-human-viewer">
+      <iframe id="anatomy-model" src="models/viewer/index.html" title="操作できる3D人体モデル。骨格と筋肉を表示します。モデル内で構造を選択できます。" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="fullscreen"></iframe>
+      <p class="viewer-attribution">3Dモデル：<a href="https://github.com/Charleeh/ecorche" target="_blank" rel="noopener">Écorché</a>（CC BY-SA 4.0）。BodyParts3D / Z-Anatomy由来。<a href="models/viewer/ATTRIBUTION.md">改変内容</a>。モデルを回転・拡大し、骨格や筋肉の構造を確認できます。</p>
+      <p class="viewer-limit">モデルに神経・内臓は含まれません。部位名との対応はモデル収録構造に基づく参考表示です。3D表示は学習用で、診断や施術効果を示すものではありません。</p>
+    </div>
+  </div>
+</section></section>
   <div class="wrap note-box">人体図は身体のつながりを学ぶための模式図です。</div>
   <section class="section body-regions" id="body-regions">
   <div class="wrap">
@@ -531,53 +522,7 @@ const mobility=document.getElementById('mobility');mobility?.addEventListener('i
 let selectedAlignment='右UP';document.querySelectorAll('.state-choice').forEach(button=>button.addEventListener('click',()=>{selectedAlignment=button.dataset.alignment;document.querySelectorAll('.state-choice').forEach(item=>{item.classList.toggle('is-active',item===button);item.setAttribute('aria-pressed',String(item===button))});document.getElementById('current-alignment').textContent='骨盤の'+selectedAlignment;document.getElementById('counselling-summary').textContent='骨盤の'+selectedAlignment+'を選択中です。これは説明用の表示です。個別の状態は施術者と確認してください。';document.querySelector('.current .mini-body span').style.transform=selectedAlignment==='右UP'?'rotate(-7deg)':selectedAlignment==='左UP'?'rotate(7deg)':selectedAlignment==='前傾'?'rotate(4deg)':'rotate(-4deg)'}));
 document.querySelectorAll('.pain-choice').forEach(button=>button.addEventListener('click',()=>{document.querySelectorAll('.pain-choice').forEach(item=>item.classList.toggle('is-active',item===button));document.getElementById('counselling-summary').textContent='感覚のある部位として「'+button.dataset.pain+'」を選択中です。感じ方を施術者と一緒に確認してください。'}));
 const treatmentSlider=document.getElementById('treatment-slider');treatmentSlider?.addEventListener('input',()=>{const value=Number(treatmentSlider.value);const ratio=value/100;const mix=(a,b)=>Math.round(a+(b-a)*ratio).toString(16).padStart(2,'0');document.querySelector('.counselling').style.setProperty('--body-highlight','#'+mix(217,154)+mix(135,174)+mix(112,145));const after=value>=80;document.querySelector('.counselling').classList.toggle('is-after',after);document.getElementById('simulator-state').textContent=value<30?'Before':after?'After':'施術中';document.getElementById('simulator-caption').textContent=after?'説明用のイメージです。実際の変化を示すものではありません。':'状態の変化を施術者と一緒に確認するための説明用イメージです。'});
-document.getElementById('reset-counselling')?.addEventListener('click',()=>{document.querySelectorAll('.state-choice').forEach(button=>{const active=button.dataset.alignment==='右UP';button.classList.toggle('is-active',active);button.setAttribute('aria-pressed',String(active))});document.querySelectorAll('.pain-choice').forEach(button=>button.classList.toggle('is-active',button.dataset.pain==='お尻'));mobility.value=20;document.getElementById('mobility-value').textContent='+20 cm';treatmentSlider.value=50;document.querySelector('.counselling').classList.remove('is-after');document.getElementById('current-alignment').textContent='骨盤の右上がり';document.getElementById('counselling-summary').textContent='骨盤の右側がやや上がった状態を表示しています。これは説明用のイメージです。個別の状態は施術者と確認してください。';document.getElementById('simulator-state').textContent='施術中';document.getElementById('simulator-caption').textContent='状態の変化を施術者と一緒に確認するための説明用イメージです。'});// BODY EXPLORER：3つのモードに明確な目的を持たせる
-const bodyPanelModes=document.querySelector('.body-panel');
-const modeDescription=document.getElementById('mode-description');
-const modeText={
- human:'<b>REAL HUMAN：</b> 3D人体モデルを回転・拡大して、筋肉や骨格の形を観察します。',
- motion:'<b>MOTION：</b> 腕を上げるとき、肩と肩甲骨がどう動くかを簡略図で確認します。スライダーを動かしてください。',
- connection:'<b>CONNECTION：</b> 選んだ部位と関連する身体の部位を、役割とともに整理して見ます。光る線の演出ではなく、つながりの意味を説明します。'
-};
-let currentMode='human';
-function updateConnectionLines(){if(connectionGroup)connectionGroup.replaceChildren();}
-function connectionModeMarkup(part){
- const info=bodyPartInfo[part]||bodyPartInfo.shoulder;
- const names=info.related.map(key=>({key,name:partNames[key],desc:(bodyPartInfo[key]?.desc||'')})).filter(x=>x.name);
- const cards=[{name:info.title+'（選択部位）',desc:info.desc},...names.map(x=>({name:x.name,desc:x.desc}))].slice(0,4);
- return '<h3>'+info.title+'と、関わる部位</h3><p>下のカードを読んで、選んだ場所の動きがどの部位と関係するかを確認します。</p><label class="connection-part-label" for="connection-part-select">見る部位</label><select id="connection-part-select" class="connection-part-select">'+Object.entries(partNames).map(([key,name])=>'<option value="'+key+'" '+ (key===part?'selected':'')+'>'+name+'</option>').join('')+'</select><div class="connection-explain">'+cards.map((c,i)=>'<div class="connection-step"><b>'+(i===0?'選択：':String(i)+'｜')+c.name+'</b><span>'+c.desc+'</span></div>').join('')+'</div><p class="mode-demo-note">関連部位は身体の機能上のつながりを説明するための例です。すべての症状が同じ原因とは限りません。</p>';
-}
-function attachConnectionSelect(){
- const selector=document.querySelector('#mode-demo #connection-part-select');
- selector?.addEventListener('change',e=>{selectPart(e.target.value);renderModeDemo('connection');});
-}
-function renderModeDemo(mode){
- const demo=document.getElementById('mode-demo');
- const original=document.querySelector('.counselling-grid');
- if(!demo||!original)return;
- currentMode=mode;
- demo.classList.toggle('is-visible',mode!=='human');
- original.hidden=mode!=='human';
- if(mode==='human'){demo.replaceChildren();return;}
- if(mode==='motion'){
-  demo.innerHTML='<h3>腕を上げるとき、肩はどう動く？</h3><p>肩関節の動きと、肩甲骨の動きを一緒にイメージします。下のスライダーで腕の角度を変えてください。</p><div class="motion-stage"><svg viewBox="0 0 520 390" role="img" aria-label="肩から伸びる腕を下から上へ回す簡略図"><rect x="0" y="0" width="520" height="390" rx="10" fill="#202b32"/><path d="M260 65 C210 95 210 165 228 215 L292 215 C310 165 310 95 260 65Z" fill="#8c9da0" stroke="#dbe6e2" stroke-width="2"/><path d="M230 145 Q185 150 168 182" stroke="#b4c6b9" stroke-width="22" stroke-linecap="round" fill="none"/><path d="M290 145 Q335 150 352 182" stroke="#b4c6b9" stroke-width="22" stroke-linecap="round" fill="none"/><path d="M260 90 L260 220" stroke="#d7bd8a" stroke-width="3" stroke-dasharray="4 7"/><circle cx="260" cy="145" r="18" fill="#d7bd8a" stroke="#fff0cf" stroke-width="3"/><g id="motion-arm-group" transform="rotate(0 260 145)"><path d="M260 145 L260 230" stroke="#d7bd8a" stroke-width="28" stroke-linecap="round"/><circle cx="260" cy="230" r="14" fill="#f0d6a3" stroke="#fff" stroke-width="2"/><path d="M260 230 L260 305" stroke="#b4c6b9" stroke-width="23" stroke-linecap="round"/><path d="M260 305 L277 324" stroke="#dbe6e2" stroke-width="14" stroke-linecap="round"/></g><text x="28" y="35" fill="#e4eee9" font-size="18">肩関節の動き（説明用）</text><text x="28" y="360" fill="#d7bd8a" font-size="15">0°：腕を下ろす　→　120°：腕を上げる</text></svg><div class="motion-control"><label for="arm-motion-range">腕を上げる角度</label><input id="arm-motion-range" type="range" min="0" max="120" value="0"><output id="arm-motion-angle">0°</output></div></div><p class="mode-demo-note">これは動きを理解するための簡略図です。実際の骨や筋肉の動きを正確に再現した3Dアニメーションではありません。</p>';
-  const range=demo.querySelector('#arm-motion-range'),arm=demo.querySelector('#motion-arm-group'),angle=demo.querySelector('#arm-motion-angle');
-  range?.addEventListener('input',()=>{const v=Number(range.value);arm?.setAttribute('transform','rotate('+(-v)+' 260 145)');if(angle)angle.textContent=v+'°';});
- }else if(mode==='connection'){
-  demo.innerHTML=connectionModeMarkup(latestPart);
-  attachConnectionSelect();
- }
-}
-function setExplorerMode(mode){
- if(!['human','motion','connection'].includes(mode))return;
- document.querySelectorAll('.mode-button').forEach(item=>item.setAttribute('aria-pressed',String(item.dataset.mode===mode)));
- bodyPanelModes.classList.remove('mode-human','mode-motion','mode-connection');
- bodyPanelModes.classList.add('mode-'+mode);
- modeDescription.innerHTML=modeText[mode];
- updateConnectionLines();
- renderModeDemo(mode);
-}
-document.querySelectorAll('.mode-button').forEach(button=>button.addEventListener('click',()=>setExplorerMode(button.dataset.mode)));
+document.getElementById('reset-counselling')?.addEventListener('click',()=>{document.querySelectorAll('.state-choice').forEach(button=>{const active=button.dataset.alignment==='右UP';button.classList.toggle('is-active',active);button.setAttribute('aria-pressed',String(active))});document.querySelectorAll('.pain-choice').forEach(button=>button.classList.toggle('is-active',button.dataset.pain==='お尻'));mobility.value=20;document.getElementById('mobility-value').textContent='+20 cm';treatmentSlider.value=50;document.querySelector('.counselling').classList.remove('is-after');document.getElementById('current-alignment').textContent='骨盤の右上がり';document.getElementById('counselling-summary').textContent='骨盤の右側がやや上がった状態を表示しています。これは説明用のイメージです。個別の状態は施術者と確認してください。';document.getElementById('simulator-state').textContent='施術中';document.getElementById('simulator-caption').textContent='状態の変化を施術者と一緒に確認するための説明用イメージです。'});// REAL HUMAN only: mode-switch / motion / connection logic removed.
 selectPart('shoulder');
 document.getElementById('reset-counselling')?.addEventListener('click',()=>{selectedAlignment='右UP';document.querySelector('.counselling').style.setProperty('--body-highlight','#d98770')});
 </script></body></html>
