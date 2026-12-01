@@ -143,6 +143,29 @@
  .body-panel>.body-picker{width:100%;margin:8px 0}
  .counselling-grid>.explainer{display:none!important}
 }
+
+/* FORCE-LAYOUT FIX: the section has nested .wrap containers, so target the actual explorer section directly. */
+#body-map{padding:32px 0 56px!important}
+#body-map>.wrap{width:98%!important;max-width:none!important;margin:0 auto!important}
+#body-map>.wrap>.wrap{width:100%!important;max-width:none!important;margin:0!important}
+#body-map .explorer-grid.counselling-grid{display:grid!important;grid-template-columns:minmax(0,1fr)!important;width:100%!important;max-width:none!important;margin-top:12px!important}
+#body-map .counselling-grid>.counselling-input{display:none!important}
+#body-map .counselling-grid>.body-panel{display:grid!important;grid-template-columns:minmax(0,3fr) minmax(260px,1fr)!important;grid-template-rows:auto auto auto!important;gap:16px!important;width:100%!important;max-width:none!important;padding:16px!important}
+#body-map .body-panel>.anatomy-viewer{grid-column:1!important;grid-row:1 / span 3!important;width:100%!important;min-width:0!important}
+#body-map .anatomy-viewer iframe{width:100%!important;height:clamp(950px,110vh,1350px)!important;min-height:950px!important;max-height:none!important}
+#body-map .counselling .body-panel>svg,#body-map .counselling-grid>.body-panel>svg{display:block!important;grid-column:2!important;grid-row:1!important;width:100%!important;max-width:520px!important;height:auto!important;max-height:none!important;margin:0 auto!important}
+#body-map .body-panel>.body-picker{grid-column:2!important;grid-row:2!important;display:grid!important;width:100%!important;grid-template-columns:repeat(3,minmax(0,1fr))!important}
+#body-map .body-panel>.map-instruction{grid-column:2!important;grid-row:3!important}
+#body-map .counselling-grid>.explainer{display:none!important}
+@media(max-width:700px){
+ #body-map{padding:24px 0 36px!important}
+ #body-map>.wrap,#body-map>.wrap>.wrap{width:96%!important}
+ #body-map .counselling-grid>.body-panel{display:flex!important;flex-direction:column!important;padding:10px!important;gap:12px!important}
+ #body-map .body-panel>.anatomy-viewer{width:100%!important}
+ #body-map .anatomy-viewer iframe{height:950px!important;min-height:950px!important}
+ #body-map .counselling-grid>.body-panel>svg{display:block!important;width:min(100%,520px)!important}
+ #body-map .body-panel>.body-picker{grid-template-columns:repeat(4,minmax(0,1fr))!important}
+}
 </style><style id="momdo-global-navigation-style">
 .momdo-global-nav{position:relative;z-index:15;display:flex;justify-content:center;align-items:center;gap:clamp(10px,2vw,24px);flex-wrap:wrap;padding:10px 18px;background:#f8f5ef;border-top:1px solid #e8dfd2;border-bottom:1px solid #e8dfd2;font-family:Arial,"Noto Sans JP",sans-serif;font-size:12px;line-height:1.6}
 .momdo-global-nav a,.momdo-global-footer a{color:#49372a;text-decoration:none}
