@@ -175,6 +175,38 @@
 .momdo-global-footer-inner{max-width:1120px;margin:auto;display:flex;justify-content:center;align-items:center;gap:10px 22px;flex-wrap:wrap}
 .momdo-global-footer a{color:#f0d9ad}
 @media(max-width:600px){.momdo-global-nav{justify-content:flex-start;flex-wrap:nowrap;overflow-x:auto;white-space:nowrap;padding:11px 14px}.momdo-global-footer-inner{justify-content:flex-start}}
+/* BODY EXPLORER REBUILD — make the anatomy viewer the primary canvas */
+#body-map.counselling{padding:28px 0 38px!important}
+#body-map>.wrap{width:98.5%!important;max-width:none!important;margin-inline:auto!important}
+#body-map>.wrap>.wrap{width:100%!important;max-width:none!important;margin:0!important}
+#body-map .counselling-heading{align-items:center!important;margin-bottom:12px!important}
+#body-map .mode-switch{margin:16px 0 12px!important;gap:8px!important}
+#body-map .mode-button{min-height:72px!important}
+#body-map .mode-description{margin:10px 0!important}
+#body-map .mode-demo{margin:12px 0 18px!important}
+#body-map .explorer-grid.counselling-grid{display:block!important;width:100%!important;max-width:none!important;margin:0!important}
+#body-map .counselling-grid>.counselling-input{display:none!important}
+#body-map .counselling-grid>.body-panel{display:flex!important;flex-direction:column!important;align-items:stretch!important;gap:14px!important;width:100%!important;max-width:none!important;min-width:0!important;margin:0!important;padding:clamp(10px,1.4vw,22px)!important}
+#body-map .body-panel>.anatomy-viewer{order:1!important;display:block!important;position:relative!important;width:100%!important;max-width:none!important;min-width:0!important;margin:0!important}
+#body-map .anatomy-viewer iframe{display:block!important;width:100%!important;height:clamp(900px,115vh,1400px)!important;min-height:900px!important;max-height:none!important;border-radius:10px!important}
+#body-map .anatomy-viewer>p{font-size:.86rem!important;max-width:100%!important}
+#body-map .counselling-grid>.body-panel>svg{order:2!important;display:block!important;width:min(100%,460px)!important;height:auto!important;max-height:none!important;margin:0 auto!important}
+#body-map .body-panel>.body-picker{order:3!important;width:100%!important;margin:0!important;grid-template-columns:repeat(5,minmax(0,1fr))!important;gap:9px!important}
+#body-map .body-panel>.map-instruction{order:4!important;margin:0!important}
+#body-map .body-panel>.selected-part-info{order:5!important;width:100%!important}
+#body-map .counselling-grid>.explainer{display:none!important}
+@media(max-width:700px){
+ #body-map.counselling{padding:16px 0 24px!important}
+ #body-map .counselling-heading{align-items:flex-start!important}
+ #body-map .mode-switch{grid-template-columns:1fr!important;gap:7px!important}
+ #body-map .mode-button{min-height:58px!important;padding:10px 12px!important;text-align:left!important}
+ #body-map .mode-button small{display:inline!important;margin-left:8px!important}
+ #body-map .counselling-grid>.body-panel{padding:8px!important;gap:10px!important}
+ #body-map .anatomy-viewer iframe{height:clamp(760px,100svh,1100px)!important;min-height:760px!important}
+ #body-map .body-panel>.body-picker{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:6px!important}
+ #body-map .body-pick{min-height:50px!important;font-size:.88rem!important;padding:8px 5px!important}
+ #body-map .counselling-grid>.body-panel>svg{width:min(100%,400px)!important}
+}
 </style>
 </head><body>
 <div class="topbar"><div class="wrap"><span>福岡市城南区七隈｜金山駅徒歩2分</span><span>営業情報はご来店前に最新情報をご確認ください</span></div></div>
@@ -613,49 +645,3 @@ document.querySelectorAll('.mode-button').forEach(button=>button.addEventListene
 selectPart('shoulder');
 document.getElementById('reset-counselling')?.addEventListener('click',()=>{selectedAlignment='右UP';document.querySelector('.counselling').style.setProperty('--body-highlight','#d98770')});
 </script></body></html>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-/* BODY EXPLORER REBUILD — make the anatomy viewer the primary canvas */
-#body-map.counselling{padding:28px 0 38px!important}
-#body-map>.wrap{width:98.5%!important;max-width:none!important;margin-inline:auto!important}
-#body-map>.wrap>.wrap{width:100%!important;max-width:none!important;margin:0!important}
-#body-map .counselling-heading{align-items:center!important;margin-bottom:12px!important}
-#body-map .mode-switch{margin:16px 0 12px!important;gap:8px!important}
-#body-map .mode-button{min-height:72px!important}
-#body-map .mode-description{margin:10px 0!important}
-#body-map .mode-demo{margin:12px 0 18px!important}
-#body-map .explorer-grid.counselling-grid{display:block!important;width:100%!important;max-width:none!important;margin:0!important}
-#body-map .counselling-grid>.counselling-input{display:none!important}
-#body-map .counselling-grid>.body-panel{display:flex!important;flex-direction:column!important;align-items:stretch!important;gap:14px!important;width:100%!important;max-width:none!important;min-width:0!important;margin:0!important;padding:clamp(10px,1.4vw,22px)!important}
-#body-map .body-panel>.anatomy-viewer{order:1!important;display:block!important;position:relative!important;width:100%!important;max-width:none!important;min-width:0!important;margin:0!important}
-#body-map .anatomy-viewer iframe{display:block!important;width:100%!important;height:clamp(900px,115vh,1400px)!important;min-height:900px!important;max-height:none!important;border-radius:10px!important}
-#body-map .anatomy-viewer>p{font-size:.86rem!important;max-width:100%!important}
-#body-map .counselling-grid>.body-panel>svg{order:2!important;display:block!important;width:min(100%,460px)!important;height:auto!important;max-height:none!important;margin:0 auto!important}
-#body-map .body-panel>.body-picker{order:3!important;width:100%!important;margin:0!important;grid-template-columns:repeat(5,minmax(0,1fr))!important;gap:9px!important}
-#body-map .body-panel>.map-instruction{order:4!important;margin:0!important}
-#body-map .body-panel>.selected-part-info{order:5!important;width:100%!important}
-#body-map .counselling-grid>.explainer{display:none!important}
-@media(max-width:700px){
- #body-map.counselling{padding:16px 0 24px!important}
- #body-map .counselling-heading{align-items:flex-start!important}
- #body-map .mode-switch{grid-template-columns:1fr!important;gap:7px!important}
- #body-map .mode-button{min-height:58px!important;padding:10px 12px!important;text-align:left!important}
- #body-map .mode-button small{display:inline!important;margin-left:8px!important}
- #body-map .counselling-grid>.body-panel{padding:8px!important;gap:10px!important}
- #body-map .anatomy-viewer iframe{height:clamp(760px,100svh,1100px)!important;min-height:760px!important}
- #body-map .body-panel>.body-picker{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:6px!important}
- #body-map .body-pick{min-height:50px!important;font-size:.88rem!important;padding:8px 5px!important}
- #body-map .counselling-grid>.body-panel>svg{width:min(100%,400px)!important}
-}
