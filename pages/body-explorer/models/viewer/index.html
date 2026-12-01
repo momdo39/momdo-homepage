@@ -175,6 +175,9 @@ const home = { pos: new THREE.Vector3(1.4, 1.2, 4.1), target: new THREE.Vector3(
 camera.position.copy(home.pos);
 const controls = new OrbitControls(camera, renderer.domElement);
 controls.target.copy(home.target); controls.enableDamping = true; controls.dampingFactor = 0.08;
+// PC zoom: focus on the mouse cursor instead of zooming only toward the model center.
+controls.zoomToCursor = true;
+controls.enablePan = true; controls.panSpeed = 1.15;
 controls.minDistance = 0.25; controls.maxDistance = 8; controls.maxPolarAngle = Math.PI * 0.92;
 let figureCenter = null, figureRadius = 0;
 
