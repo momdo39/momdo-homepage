@@ -224,6 +224,78 @@
       padding: 12px;
     }
 
+    .trigger-point-panel {
+      margin-top: 58px;
+      padding: clamp(22px, 4vw, 38px);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: #fbf8f2;
+    }
+
+    .trigger-point-panel h2 {
+      margin: 0 0 14px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--line);
+      font-size: 1.65rem;
+    }
+
+    .trigger-point-lead {
+      max-width: 760px;
+      color: var(--muted);
+    }
+
+    .trigger-point-flow {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+      margin: 24px 0;
+    }
+
+    .trigger-point-step {
+      padding: 18px;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      background: #fff;
+    }
+
+    .trigger-point-step span {
+      display: inline-grid;
+      place-items: center;
+      width: 30px;
+      height: 30px;
+      margin-bottom: 8px;
+      border-radius: 50%;
+      background: var(--dark);
+      color: #e2c98e;
+      font-family: Georgia, serif;
+    }
+
+    .trigger-point-step h3 {
+      margin: 0 0 8px;
+      color: #60472e;
+      font-size: 1.05rem;
+    }
+
+    .trigger-point-step p {
+      margin: 0;
+      color: var(--muted);
+      font-size: .93rem;
+    }
+
+    .trigger-point-example {
+      padding: 18px 20px;
+      border-left: 3px solid var(--gold);
+      background: #fff;
+    }
+
+    .trigger-point-example p:last-child { margin-bottom: 0; }
+
+    .trigger-point-caution {
+      margin: 18px 0 0;
+      color: var(--muted);
+      font-size: .88rem;
+    }
+
     .notice {
       margin-top: 34px;
       padding: 18px 22px;
@@ -279,6 +351,7 @@
         gap: 18px;
         padding: 16px;
       }
+      .trigger-point-flow { grid-template-columns: 1fr; }
       .technique-image { max-height: none; }
       .technique-image--device { max-height: 220px; }
       .cta { flex-direction: column; }
@@ -432,6 +505,39 @@
           <p class="technique-overview-emphasis"><strong>深層筋リリースのアプローチを、ぜひご体感ください。</strong></p>
         </div>
       </div>
+    </section>
+
+
+    <section class="trigger-point-panel" aria-labelledby="trigger-point-title">
+      <p class="eyebrow">TRIGGER POINT</p>
+      <h2 id="trigger-point-title">トリガーポイント｜痛む場所と、関係する場所</h2>
+      <p class="trigger-point-lead">筋肉やその周辺には、押したときに痛みや強い圧痛を感じる過敏なポイントがみられることがあります。こうしたポイントの一部では、押した場所だけでなく、離れた場所に痛みが感じられる「関連痛」が起こることがあります。</p>
+
+      <div class="trigger-point-flow">
+        <article class="trigger-point-step">
+          <span>01</span>
+          <h3>筋肉の状態を確認</h3>
+          <p>筋肉の緊張や圧痛、動かしたときの感覚などを丁寧に確認します。</p>
+        </article>
+        <article class="trigger-point-step">
+          <span>02</span>
+          <h3>関連する痛みを確認</h3>
+          <p>押したときに、普段感じている痛みと似た感覚が別の場所に現れるかなどを確認します。</p>
+        </article>
+        <article class="trigger-point-step">
+          <span>03</span>
+          <h3>状態に合わせて施術</h3>
+          <p>刺激への反応を確かめながら、無理のない範囲で筋肉や周辺組織にアプローチします。</p>
+        </article>
+      </div>
+
+      <div class="trigger-point-example">
+        <strong>たとえば、肩の筋肉が関係している場合</strong>
+        <p>肩や首まわりの筋肉にある過敏なポイントが、こめかみや後頭部など、離れた場所の痛みと関連することがあります。痛みを感じる場所だけでなく、周辺の筋肉の状態も確認することが大切です。</p>
+      </div>
+
+      <p>Momdoでは、トリガーポイントを痛みの原因と決めつけるのではなく、身体の状態を考えるための一つの視点として捉えています。姿勢、関節の動き、筋肉の使い方なども合わせて確認し、一人ひとりに合った施術を組み立てます。</p>
+      <p class="trigger-point-caution">※関連痛の現れ方には個人差があり、すべての痛みがトリガーポイントによって起こるわけではありません。強い痛み、急な頭痛、しびれ・麻痺などがある場合は、施術より先に医療機関へご相談ください。</p>
     </section>
 
 
