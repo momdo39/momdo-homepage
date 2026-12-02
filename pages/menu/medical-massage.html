@@ -296,6 +296,17 @@
       font-size: .88rem;
     }
 
+
+    .trigger-visuals{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin:28px 0}
+    .trigger-visual{margin:0;padding:16px;border:1px solid var(--line);border-radius:8px;background:#fff;min-width:0}
+    .trigger-visual svg{display:block;width:100%;height:auto;max-height:280px;margin:0 auto}
+    .trigger-visual figcaption{margin-top:10px;font-size:.92rem;color:var(--muted);line-height:1.7}
+    .trigger-visual figcaption strong{display:block;margin-bottom:4px;color:#60472e;font-size:1.02rem}
+    .trigger-treatment-visual{display:grid;grid-template-columns: minmax(0,1fr) minmax(0,1fr);gap:18px;align-items:center;margin:22px 0;padding:18px;background:#fff;border:1px solid var(--line);border-radius:8px}
+    .trigger-treatment-visual svg{display:block;width:100%;height:auto;max-height:230px}
+    .trigger-treatment-visual p{margin:0;color:var(--muted)}
+    @media(max-width:640px){.trigger-visuals{grid-template-columns:1fr}.trigger-treatment-visual{grid-template-columns:1fr}}
+
     .notice {
       margin-top: 34px;
       padding: 18px 22px;
@@ -511,33 +522,70 @@
     <section class="trigger-point-panel" aria-labelledby="trigger-point-title">
       <p class="eyebrow">TRIGGER POINT</p>
       <h2 id="trigger-point-title">トリガーポイント｜痛む場所と、関係する場所</h2>
-      <p class="trigger-point-lead">筋肉やその周辺には、押したときに痛みや強い圧痛を感じる過敏なポイントがみられることがあります。こうしたポイントの一部では、押した場所だけでなく、離れた場所に痛みが感じられる「関連痛」が起こることがあります。</p>
+      <p class="trigger-point-lead">筋肉の中には、押すと強い痛みを感じる過敏なポイントがみられることがあります。そのポイントを刺激したとき、押した場所とは別の場所に痛みを感じることを「関連痛」と呼びます。</p>
 
-      <div class="trigger-point-flow">
-        <article class="trigger-point-step">
-          <span>01</span>
-          <h3>筋肉の状態を確認</h3>
-          <p>筋肉の緊張や圧痛、動かしたときの感覚などを丁寧に確認します。</p>
-        </article>
-        <article class="trigger-point-step">
-          <span>02</span>
-          <h3>関連する痛みを確認</h3>
-          <p>押したときに、普段感じている痛みと似た感覚が別の場所に現れるかなどを確認します。</p>
-        </article>
-        <article class="trigger-point-step">
-          <span>03</span>
-          <h3>状態に合わせて施術</h3>
-          <p>刺激への反応を確かめながら、無理のない範囲で筋肉や周辺組織にアプローチします。</p>
-        </article>
+      <div class="trigger-visuals">
+        <figure class="trigger-visual">
+          <svg viewBox="0 0 420 250" role="img" aria-labelledby="tp-muscle-title tp-muscle-desc">
+            <title id="tp-muscle-title">筋肉の中の過敏なポイント</title>
+            <desc id="tp-muscle-desc">筋繊維の中にある一つの過敏なポイントを赤い丸で示した模式図</desc>
+            <defs><linearGradient id="muscleFill" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#efb5a4"/><stop offset="1" stop-color="#b95e55"/></linearGradient></defs>
+            <path d="M38 125 C75 48 130 43 205 72 C280 101 332 52 382 110 C350 181 292 201 213 174 C137 148 81 198 38 125Z" fill="url(#muscleFill)" stroke="#8d4b45" stroke-width="3"/>
+            <g stroke="#fff0e8" stroke-width="5" stroke-linecap="round" opacity=".9">
+              <path d="M65 112 Q150 75 235 104 T355 105"/><path d="M57 128 Q145 94 225 124 T360 124"/><path d="M70 145 Q150 118 230 145 T340 145"/><path d="M93 91 Q165 65 245 91 T345 88"/><path d="M94 161 Q166 141 240 163 T320 163"/>
+            </g>
+            <circle cx="232" cy="124" r="18" fill="#8f1d22" stroke="#fff" stroke-width="5"/>
+            <circle cx="232" cy="124" r="28" fill="none" stroke="#8f1d22" stroke-width="2" stroke-dasharray="5 5"/>
+            <path d="M253 108 L315 55" stroke="#5b382b" stroke-width="2.5" fill="none"/>
+            <rect x="278" y="22" width="125" height="36" rx="18" fill="#33251d"/>
+            <text x="340" y="45" fill="#fff" text-anchor="middle" font-size="14" font-weight="bold">過敏なポイント</text>
+            <text x="210" y="226" text-anchor="middle" font-size="14" fill="#60472e">筋肉の中の一部分に注目</text>
+          </svg>
+          <figcaption><strong>① 筋肉の中の過敏なポイント</strong>筋肉の一部に、押すと痛みを感じやすい場所がみられることがあります。図は仕組みを説明するための模式図です。</figcaption>
+        </figure>
+
+        <figure class="trigger-visual">
+          <svg viewBox="0 0 420 250" role="img" aria-labelledby="tp-referred-title tp-referred-desc">
+            <title id="tp-referred-title">肩まわりから頭部に広がる関連痛の例</title>
+            <desc id="tp-referred-desc">首と肩の筋肉のポイントと、こめかみや後頭部に感じることがある痛みを矢印で示す模式図</desc>
+            <defs><marker id="painArrow" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6" fill="none" stroke="#b34d42" stroke-width="1.5"/></marker></defs>
+            <path d="M155 53 C155 23 183 12 210 20 C239 28 251 56 242 84 C235 105 219 115 216 130 L216 147 L148 147 L151 126 C132 115 126 92 132 72 C136 63 145 56 155 53Z" fill="#e9c6b4" stroke="#806356" stroke-width="2.5"/>
+            <path d="M151 132 C125 138 91 151 75 181 L66 226 L344 226 L331 181 C315 151 282 138 216 132 L216 151 L151 151Z" fill="#e9c6b4" stroke="#806356" stroke-width="2.5"/>
+            <path d="M151 137 Q184 155 216 137 Q250 155 285 169" fill="none" stroke="#b76b5b" stroke-width="12" stroke-linecap="round"/>
+            <path d="M149 138 Q125 157 114 191" fill="none" stroke="#b76b5b" stroke-width="11" stroke-linecap="round"/>
+            <circle cx="139" cy="150" r="12" fill="#9b272b" stroke="#fff" stroke-width="3"/>
+            <ellipse cx="143" cy="61" rx="12" ry="20" fill="#d65a50" opacity=".85"/>
+            <ellipse cx="207" cy="35" rx="16" ry="10" fill="#d65a50" opacity=".85"/>
+            <path d="M149 148 Q110 105 145 72" fill="none" stroke="#b34d42" stroke-width="3" stroke-dasharray="6 5" marker-end="url(#painArrow)"/>
+            <path d="M151 148 Q205 94 207 49" fill="none" stroke="#b34d42" stroke-width="3" stroke-dasharray="6 5" marker-end="url(#painArrow)"/>
+            <text x="23" y="29" fill="#8d2929" font-size="14" font-weight="bold">痛みを感じることがある場所</text>
+            <path d="M116 33 L138 52" stroke="#8d2929" stroke-width="1.5"/>
+            <text x="250" y="119" fill="#60472e" font-size="14" font-weight="bold">関連痛の例</text>
+            <text x="210" y="245" text-anchor="middle" fill="#60472e" font-size="12">※痛みの出方には個人差があります</text>
+          </svg>
+          <figcaption><strong>② 痛む場所が離れていることも</strong>肩や首まわりの筋肉が、こめかみ・後頭部などの痛みに関係する場合があります。すべての頭痛が筋肉由来という意味ではありません。</figcaption>
+        </figure>
       </div>
 
-      <div class="trigger-point-example">
-        <strong>たとえば、肩の筋肉が関係している場合</strong>
-        <p>肩や首まわりの筋肉にある過敏なポイントが、こめかみや後頭部など、離れた場所の痛みと関連することがあります。痛みを感じる場所だけでなく、周辺の筋肉の状態も確認することが大切です。</p>
+      <h3 style="margin:26px 0 8px;color:#60472e">Momdoでは、痛む場所だけで判断しません</h3>
+      <div class="trigger-treatment-visual">
+        <svg viewBox="0 0 420 220" role="img" aria-labelledby="tp-care-title tp-care-desc">
+          <title id="tp-care-title">身体の状態を確認しながら行う施術</title>
+          <desc id="tp-care-desc">施術者の手が肩まわりに触れ、筋肉の状態を確認している様子の模式図</desc>
+          <path d="M75 185 C78 125 111 88 177 78 C232 70 285 91 322 130 L350 200 L75 200Z" fill="#e9c6b4" stroke="#806356" stroke-width="2.5"/>
+          <path d="M125 92 C145 57 186 50 222 67 C247 79 255 103 244 124" fill="none" stroke="#b76b5b" stroke-width="14" stroke-linecap="round"/>
+          <path d="M290 28 C270 44 254 60 244 82 C238 96 244 110 256 112 C268 113 278 99 287 88 L317 60 C328 50 318 18 306 18Z" fill="#d7aa8f" stroke="#806356" stroke-width="2.5"/>
+          <path d="M291 85 Q275 109 257 117 Q246 123 237 114" fill="none" stroke="#806356" stroke-width="10" stroke-linecap="round"/>
+          <circle cx="245" cy="116" r="9" fill="#b99a61" stroke="#fff" stroke-width="3"/>
+          <path d="M245 116 L204 157" stroke="#b99a61" stroke-width="2.5" stroke-dasharray="4 4"/>
+          <rect x="18" y="18" width="165" height="38" rx="19" fill="#33251d"/>
+          <text x="100" y="42" text-anchor="middle" fill="#fff" font-size="15" font-weight="bold">状態を確認する</text>
+        </svg>
+        <p>筋肉の緊張や圧痛、関節の動き、姿勢や身体の使い方などを確認します。刺激への反応を見ながら、無理のない範囲で施術内容を調整します。</p>
       </div>
 
-      <p>Momdoでは、トリガーポイントを痛みの原因と決めつけるのではなく、身体の状態を考えるための一つの視点として捉えています。姿勢、関節の動き、筋肉の使い方なども合わせて確認し、一人ひとりに合った施術を組み立てます。</p>
-      <p class="trigger-point-caution">※関連痛の現れ方には個人差があり、すべての痛みがトリガーポイントによって起こるわけではありません。強い痛み、急な頭痛、しびれ・麻痺などがある場合は、施術より先に医療機関へご相談ください。</p>
+      <p>トリガーポイントは、身体の状態を考えるための一つの視点です。痛みの原因を一つに決めつけず、お客様の状態に合わせて施術を組み立てます。</p>
+      <p class="trigger-point-caution">※図は理解を助けるための模式図で、痛みの発生部位や経路を正確に示すものではありません。関連痛の現れ方には個人差があり、すべての痛みがトリガーポイントによって起こるわけではありません。強い痛み、突然の頭痛、しびれ・麻痺などがある場合は、施術より先に医療機関へご相談ください。</p>
     </section>
 
 
